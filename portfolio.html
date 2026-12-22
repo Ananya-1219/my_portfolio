@@ -1,0 +1,851 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ananya | Developer Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #101116;
+    --card: #191a22;
+    --card2: #20212b;
+    --pink: #ff75c8;
+    --pink2: #ed4fae;
+    --white: #f5f5f7;
+    --muted: #a1a1ae;
+    --border: #30303b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(#ffffff08 1px, transparent 1px),
+      linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #101116e8;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.menu {
+    display: none;
+    cursor: pointer;
+    color: var(--pink);
+    font-size: 25px;
+}
+
+section {
+    padding: 110px 10%;
+}
+
+.mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.pink {
+    color: var(--pink);
+}
+
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 55px;
+    padding-top: 140px;
+}
+
+.eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--pink);
+}
+
+.hero-desc {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 25px 0;
+    max-width: 540px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #60df9b;
+    box-shadow: 0 0 10px #60df9b;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
+    padding: 13px 22px;
+    background: var(--pink);
+    color: #151019;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+    color: var(--pink);
+    border-color: var(--pink);
+    background: transparent;
+}
+
+.terminal {
+    background: #191a22;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px #0005;
+    transform: rotate(1deg);
+    transition: .4s;
+}
+
+.terminal:hover {
+    transform: rotate(0deg) translateY(-5px);
+    border-color: #ff75c855;
+}
+
+.terminal-head {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+}
+
+.circle {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff6b81;
+}
+
+.circle:nth-child(2) { background: #ffcc70; }
+.circle:nth-child(3) { background: #65d99a; }
+
+.terminal-body {
+    padding: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 2.5;
+}
+
+.code-purple { color: #c5a3ff; }
+.code-green { color: #a6e3a1; }
+.code-pink { color: var(--pink); }
+.code-muted { color: #8c8c9b; }
+
+.section-head {
+    margin-bottom: 45px;
+}
+
+.section-head small {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--pink);
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.section-head h2 {
+    font-size: 38px;
+    margin-top: 12px;
+    letter-spacing: -1px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 20px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.panel:hover {
+    border-color: #ff75c855;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.panel h3 {
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.stat {
+    font-size: 35px;
+    font-weight: 700;
+    color: var(--pink);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-5px);
+}
+
+.skill-card .symbol {
+    font-size: 25px;
+    color: var(--pink);
+    margin-bottom: 17px;
+}
+
+.skill-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--pink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin: 23px 0 12px;
+}
+
+.project-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.tags span {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: #e4a3cf;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+}
+
+.project-link {
+    display: inline-block;
+    color: var(--pink);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.education-list {
+    border-left: 1px solid var(--pink);
+    margin-left: 10px;
+    padding-left: 30px;
+}
+
+.edu {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.edu::before {
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 30px;
+    width: 10px;
+    height: 10px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--pink);
+}
+
+.edu h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.edu p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.contact-box {
+    background: linear-gradient(120deg, #201722, #191a22);
+    border: 1px solid #ff75c855;
+    padding: 55px 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+.contact-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin: 20px auto;
+    max-width: 500px;
+}
+
+.contact-box a {
+    color: var(--pink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+}
+
+footer {
+    padding: 25px 10%;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer span {
+    color: var(--pink);
+}
+
+@media(max-width: 800px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        right: 5%;
+        top: 70px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 25px;
+        flex-direction: column;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 150px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 480px) {
+    section {
+        padding: 85px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ANANYA<span>_</span></div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div>
+        <div class="eyebrow">// HELLO_WORLD.exe</div>
+
+        <div class="status">
+            <span class="dot"></span>
+            Computer Science Undergraduate
+        </div>
+
+        <h1>
+            Building<br>
+            ideas into<br>
+            <span>reality.</span>
+        </h1>
+
+        <p class="hero-desc">
+            Hey, I'm Ananya Prakash. A CSE student who loves
+            exploring technology, writing code and creating
+            meaningful digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn">Explore Projects ↗</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="terminal">
+        <div class="terminal-head">
+            <span class="circle"></span>
+            <span class="circle"></span>
+            <span class="circle"></span>
+            <span style="margin-left:10px">ananya.js</span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="code-muted">// Developer profile</div>
+            <div><span class="code-purple">const</span> developer = {</div>
+            <div>&nbsp;&nbsp;name: <span class="code-green">"Ananya Prakash"</span>,</div>
+            <div>&nbsp;&nbsp;role: <span class="code-green">"CSE Student"</span>,</div>
+            <div>&nbsp;&nbsp;college: <span class="code-green">"GEC Palakkad"</span>,</div>
+            <div>&nbsp;&nbsp;skills: [</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">"Python"</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">"JavaScript"</span>,</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-green">"HTML/CSS"</span></div>
+            <div>&nbsp;&nbsp;],</div>
+            <div>&nbsp;&nbsp;passion: <span class="code-green">"Building things"</span></div>
+            <div>};</div>
+            <br>
+            <div class="code-pink">developer.initialize();</div>
+            <div class="code-muted">// Ready to create something cool.</div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="section-head">
+        <small>01 / ABOUT ME</small>
+        <h2>A little about <span class="pink">me.</span></h2>
+    </div>
+
+    <div class="about-grid">
+        <div class="panel">
+            <h3>Who am I? <span class="pink">↗</span></h3>
+            <p>
+                I'm Ananya Prakash, a Computer Science and Engineering
+                undergraduate at Government Engineering College,
+                Palakkad. I'm interested in software development,
+                web technologies, UI/UX design and problem-solving.
+                I enjoy experimenting with new technologies and
+                transforming ideas into useful applications.
+            </p>
+        </div>
+
+        <div class="stats">
+            <div class="panel">
+                <div class="stat">8.71</div>
+                <div class="stat-label">Current CGPA</div>
+            </div>
+            <div class="panel">
+                <div class="stat">03</div>
+                <div class="stat-label">Featured Projects</div>
+            </div>
+            <div class="panel">
+                <div class="stat">CSE</div>
+                <div class="stat-label">My Department</div>
+            </div>
+            <div class="panel">
+                <div class="stat">2028</div>
+                <div class="stat-label">Graduation</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="section-head">
+        <small>02 / TECH STACK</small>
+        <h2>Tools I <span class="pink">work with.</span></h2>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill-card">
+            <div class="symbol">&lt;/&gt;</div>
+            <h3>Programming</h3>
+            <p>C · Python · Java (Basic) · JavaScript</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">◈</div>
+            <h3>Web Development</h3>
+            <p>HTML · CSS · JavaScript · Responsive Design</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">▤</div>
+            <h3>Database</h3>
+            <p>SQL · MySQL · DBMS</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">⌘</div>
+            <h3>Tools</h3>
+            <p>Git · GitHub · VS Code · Figma</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">⌬</div>
+            <h3>Core Concepts</h3>
+            <p>Data Structures (Basic) · OOP</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="symbol">✳</div>
+            <h3>Soft Skills</h3>
+            <p>Communication · Teamwork · Problem Solving</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+    <div class="section-head">
+        <small>03 / SELECTED WORK</small>
+        <h2>Things I've <span class="pink">built.</span></h2>
+    </div>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="project-top">
+                <span>PROJECT_01</span>
+                <span>↗</span>
+            </div>
+            <h3>CityCare</h3>
+            <p>
+                A web-based hospital queue management system.
+                Patients can generate tokens, track their queue
+                position and waiting time, while hospital staff
+                manage queues through an admin dashboard.
+            </p>
+            <div class="tags">
+                <span>HTML</span><span>CSS</span>
+                <span>JavaScript</span><span>SQL</span>
+            </div>
+            <a class="project-link"
+               href="https://github.com/Ananya-1219/city-care-app"
+               target="_blank">VIEW REPOSITORY ↗</a>
+        </div>
+
+        <div class="project-card">
+            <div class="project-top">
+                <span>PROJECT_02</span>
+                <span>↗</span>
+            </div>
+            <h3>RISC-V Pipeline Analysis</h3>
+            <p>
+                Studied instruction-level parallelism in a
+                5-stage RISC-V pipeline and compared its
+                performance with a single-cycle processor.
+                Explored pipeline stages, hazards and throughput.
+            </p>
+            <div class="tags">
+                <span>RISC-V</span>
+                <span>Pipelining</span>
+                <span>Architecture</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-top">
+                <span>PROJECT_03</span>
+                <span>↗</span>
+            </div>
+            <h3>Voter Authentication System</h3>
+            <p>
+                An embedded voter authentication system using
+                STM32 and an R307 fingerprint sensor to verify
+                identity and help prevent unauthorized and
+                duplicate voting.
+            </p>
+            <div class="tags">
+                <span>STM32</span>
+                <span>Embedded C</span>
+                <span>R307</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+    <div class="section-head">
+        <small>04 / EDUCATION</small>
+        <h2>My <span class="pink">journey.</span></h2>
+    </div>
+
+    <div class="education-list">
+
+        <div class="edu">
+            <div class="pink mono">2024 — 2028</div>
+            <h3>B.Tech Computer Science and Engineering</h3>
+            <p>Government Engineering College, Palakkad</p>
+            <p>CGPA: 8.71</p>
+        </div>
+
+        <div class="edu">
+            <div class="pink mono">HIGHER SECONDARY</div>
+            <h3>Kendriya Vidyalaya</h3>
+            <p>Sector-8, R.K. Puram, New Delhi</p>
+            <p>Marks: 91%</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="contact-box">
+        <div class="eyebrow">// LET'S_CONNECT</div>
+        <h2>Have something<br>cool in <span class="pink">mind?</span></h2>
+        <p>
+            Let's connect, exchange ideas and build something
+            interesting together.
+        </p>
+
+        <a href="mailto:ananyaachu0304@gmail.com">
+            ananyaachu0304@gmail.com ↗
+        </a>
+        <br><br>
+        <a href="https://github.com/Ananya-1219" target="_blank">
+            GITHUB ↗
+        </a>
+    </div>
+</section>
+
+<footer>
+    <div>© 2026 Ananya Prakash</div>
+    <div>DESIGNED & BUILT WITH <span>♥</span></div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navLinks").classList.remove("active");
+    });
+});
+</script>
+
+</body>
+</html>
